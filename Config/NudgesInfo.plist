@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+    <key>CFBundleDevelopmentRegion</key><string>$(DEVELOPMENT_LANGUAGE)</string>
+    <key>CFBundleDisplayName</key><string>$(INFOPLIST_KEY_CFBundleDisplayName)</string>
+    <key>CFBundleExecutable</key><string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundleIdentifier</key><string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+    <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+    <key>CFBundleName</key><string>$(PRODUCT_NAME)</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>$(MARKETING_VERSION)</string>
+    <key>CFBundleVersion</key><string>$(CURRENT_PROJECT_VERSION)</string>
+    <key>LifeVariant</key><string>$(LIFE_VARIANT)</string>
+    <key>LifeServerURL</key><string>$(LIFE_SERVER_URL)</string>
+    <key>LifeDoseCalculator</key><string>$(LIFE_DOSE_CALCULATOR)</string>
+    <key>LifePublic</key><string>$(LIFE_PUBLIC)</string>
+    <key>LifeAppGroup</key><string>$(LIFE_APP_GROUP)</string>
+    <key>NSSupportsLiveActivities</key><true/>
+    <key>CFBundleURLTypes</key><array><dict><key>CFBundleURLName</key><string>$(PRODUCT_BUNDLE_IDENTIFIER)</string><key>CFBundleURLSchemes</key><array><string>eden</string></array></dict></array>
+    <key>LSRequiresIPhoneOS</key><true/>
+    <key>NSCameraUsageDescription</key><string>$(LIFE_DISPLAY_NAME) uses the camera to scan barcodes, read nutrition labels and receipts, and photograph meals you choose to log.</string>
+    <key>NSHealthShareUsageDescription</key><string>$(LIFE_DISPLAY_NAME) reads your steps, weight, workouts, heart rate, active energy, walking and cycling distance and cardio fitness from Apple Health to show your day and fill gaps your wearable misses.</string>
+    <key>NSHealthUpdateUsageDescription</key><string>$(LIFE_DISPLAY_NAME) saves the weigh-ins and workouts you log to Apple Health so your other apps stay in step.</string>
+    <key>NSMicrophoneUsageDescription</key><string>$(LIFE_DISPLAY_NAME) listens while you hold the orb or talk with Eden, so you can say what you ate, a set, or a question.</string>
+    <key>NSPhotoLibraryUsageDescription</key><string>$(LIFE_DISPLAY_NAME) reads the photos you pick, like a nutrition label, a receipt or a screenshot of an order, to add them to your log or pantry.</string>
+    <key>NSSpeechRecognitionUsageDescription</key><string>$(LIFE_DISPLAY_NAME) turns what you say into text so you can log food, workouts and notes by voice.</string>
+    <key>UIApplicationSceneManifest</key><dict><key>UIApplicationSupportsMultipleScenes</key><true/><key>UISceneConfigurations</key><dict/></dict>
+    <key>UILaunchScreen</key><dict/>
+    <key>UISupportedInterfaceOrientations</key><array><string>UIInterfaceOrientationPortrait</string></array>
+    <key>BGTaskSchedulerPermittedIdentifiers</key><array><string>com.milan.life.nudges.refresh</string></array>
+    <key>UIBackgroundModes</key><array><string>fetch</string><string>audio</string></array>
+</dict></plist>

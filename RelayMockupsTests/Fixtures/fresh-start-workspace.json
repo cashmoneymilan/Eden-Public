@@ -1,0 +1,12 @@
+{
+  "records": {
+    "foods": [
+      {"id":"fs-food-old","revision":3,"state":"pending","name":"Oreo Minis","date":"2026-10-09","questions":["Validation needs input. What does the nutrition label say? Internal: send basis_quantity."]},
+      {"id":"fs-food-today","revision":2,"state":"pending","name":"Greek yogurt","date":"2026-10-11","questions":["How big is a serving?","Which brand?"]},
+      {"id":"fs-food-saved","revision":1,"state":"confirmed","name":"Milk","date":"2026-10-11"}
+    ],
+    "workouts": [
+      {"id":"fs-workout","revision":4,"state":"pending","name":"Upper A","date":"2026-10-08","questions":["Did you finish these sets?"]}
+    ]
+  }
+}

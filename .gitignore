@@ -1,0 +1,16 @@
+build/
+**/.build/
+**/.swiftpm/
+*.xcuserstate
+**/xcuserdata/
+.DS_Store
+*.mobileprovision
+*.p8
+*.p12
+*.key
+*.log
+*.app/
+*.ipa
+.env*
+.ai/
+_archive/

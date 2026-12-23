@@ -1,0 +1,552 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		AB0000000000000000000094 /* Test-only StoreKit configuration */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (Plus/Eden.storekit,);
+			target = AA0000000000000000000040 /* RelayMockups */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		AB0000000000000000000010 /* RelayMockupsTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = RelayMockupsTests;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000010 /* RelayMockups */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (AB0000000000000000000094 /* Test-only StoreKit configuration */,);
+			path = RelayMockups;
+			sourceTree = "<group>";
+		};
+		AD0000000000000000000010 /* EdenWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = EdenWidgets;
+			sourceTree = "<group>";
+		};
+		AE0000000000000000000010 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXBuildFile section */
+		AB0000000000000000000092 /* Eden.storekit in Resources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000093 /* Eden.storekit */; };
+		AD0000000000000000000090 /* EdenWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AD0000000000000000000020 /* EdenWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		AA0000000000000000000090 /* KokoroSwift in Frameworks */ = {isa = PBXBuildFile; productRef = AA0000000000000000000091 /* KokoroSwift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		AB0000000000000000000093 /* Eden.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = RelayMockups/Plus/Eden.storekit; sourceTree = SOURCE_ROOT; };
+		AA0000000000000000000020 /* RelayMockups.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RelayMockups.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AB0000000000000000000020 /* RelayMockupsTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RelayMockupsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AD0000000000000000000020 /* EdenWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = EdenWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXContainerItemProxy section */
+		AB0000000000000000000081 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA0000000000000000000050 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA0000000000000000000040;
+			remoteInfo = RelayMockups;
+		};
+		AA0000000000000000000084 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA0000000000000000000050 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AD0000000000000000000040;
+			remoteInfo = EdenWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		AA0000000000000000000043 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				AD0000000000000000000090 /* EdenWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		AB0000000000000000000030 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000030 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000090 /* KokoroSwift in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AD0000000000000000000030 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		AA0000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000010 /* RelayMockups */,
+				AE0000000000000000000010 /* Shared */,
+				AD0000000000000000000010 /* EdenWidgets */,
+				AB0000000000000000000010 /* RelayMockupsTests */,
+				AA0000000000000000000002 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000002 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000020 /* RelayMockups.app */,
+				AB0000000000000000000020 /* RelayMockupsTests.xctest */,
+				AD0000000000000000000020 /* EdenWidgets.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AA0000000000000000000040 /* RelayMockups */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA0000000000000000000060 /* Build configuration list for PBXNativeTarget "RelayMockups" */;
+			buildPhases = (
+				AA0000000000000000000041 /* Sources */,
+				AA0000000000000000000030 /* Frameworks */,
+				AA0000000000000000000042 /* Resources */,
+				AA0000000000000000000043 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AA0000000000000000000083 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				AA0000000000000000000010 /* RelayMockups */,
+				AE0000000000000000000010 /* Shared */,
+			);
+			name = RelayMockups;
+			packageProductDependencies = (
+				AA0000000000000000000091 /* KokoroSwift */,
+			);
+			productName = RelayMockups;
+			productReference = AA0000000000000000000020 /* RelayMockups.app */;
+			productType = "com.apple.product-type.application";
+		};
+		AB0000000000000000000040 /* RelayMockupsTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AB0000000000000000000060 /* Build configuration list for PBXNativeTarget "RelayMockupsTests" */;
+			buildPhases = (
+				AB0000000000000000000041 /* Sources */,
+				AB0000000000000000000030 /* Frameworks */,
+				AB0000000000000000000042 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AB0000000000000000000082 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				AB0000000000000000000010 /* RelayMockupsTests */,
+			);
+			name = RelayMockupsTests;
+			productName = RelayMockupsTests;
+			productReference = AB0000000000000000000020 /* RelayMockupsTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		AD0000000000000000000040 /* EdenWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AD0000000000000000000060 /* Build configuration list for PBXNativeTarget "EdenWidgets" */;
+			buildPhases = (
+				AD0000000000000000000041 /* Sources */,
+				AD0000000000000000000030 /* Frameworks */,
+				AD0000000000000000000042 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				AD0000000000000000000010 /* EdenWidgets */,
+				AE0000000000000000000010 /* Shared */,
+			);
+			name = EdenWidgets;
+			productName = EdenWidgets;
+			productReference = AD0000000000000000000020 /* EdenWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AA0000000000000000000050 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+			};
+			buildConfigurationList = AA0000000000000000000070 /* Build configuration list for PBXProject "RelayMockups" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = AA0000000000000000000001;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				AA0000000000000000000092 /* XCLocalSwiftPackageReference "Packages/KokoroSwift" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = AA0000000000000000000002 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AA0000000000000000000040 /* RelayMockups */,
+				AB0000000000000000000040 /* RelayMockupsTests */,
+				AD0000000000000000000040 /* EdenWidgets */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AB0000000000000000000042 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AB0000000000000000000092 /* Eden.storekit in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000042 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AD0000000000000000000042 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AB0000000000000000000041 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000041 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AD0000000000000000000041 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		AB0000000000000000000082 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AA0000000000000000000040 /* RelayMockups */;
+			targetProxy = AB0000000000000000000081 /* PBXContainerItemProxy */;
+		};
+		AA0000000000000000000083 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AD0000000000000000000040 /* EdenWidgets */;
+			targetProxy = AA0000000000000000000084 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		AB0000000000000000000061 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGNING_ALLOWED = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.milan.life.relaymockups.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RelayMockups.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/RelayMockups";
+			};
+			name = Debug;
+		};
+		AB0000000000000000000062 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGNING_ALLOWED = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.milan.life.relaymockups.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RelayMockups.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/RelayMockups";
+			};
+			name = Release;
+		};
+		AA0000000000000000000071 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LIFE_APP_GROUP = "";
+				LIFE_SIGN = NO;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		AA0000000000000000000072 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LIFE_APP_GROUP = "";
+				LIFE_SIGN = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		AA0000000000000000000061 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "$(LIFE_APPICON)";
+				CODE_SIGN_ENTITLEMENTS = "$(LIFE_ENTITLEMENTS)";
+				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGNING_ALLOWED = "$(LIFE_SIGN)";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = "$(LIFE_GENERATE_INFOPLIST)";
+				INFOPLIST_FILE = "$(LIFE_INFOPLIST_FILE)";
+				INFOPLIST_KEY_CFBundleDisplayName = "$(LIFE_DISPLAY_NAME)";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Life uses the camera to scan barcodes, read nutrition labels and receipts, and photograph meals you choose to log.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Life reads your steps, weight, workouts, heart rate, active energy, walking and cycling distance and cardio fitness from Apple Health to show your day and fill gaps your wearable misses.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Eden saves the weigh-ins and workouts you log to Apple Health so your other apps stay in step.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Life listens while you hold the orb or talk with Coach, so you can say what you ate, a set, or a question.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Life reads the photos you pick, like a nutrition label, a receipt or a screenshot of an order, to add them to your log or pantry.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Life turns what you say into text so you can log food, workouts and notes by voice.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				LIFE_APPICON = "AppIcon-Next";
+				LIFE_BUNDLE_ID = com.milan.eden.preview;
+				LIFE_DISPLAY_NAME = Eden;
+				LIFE_ENTITLEMENTS = "";
+				LIFE_GENERATE_INFOPLIST = NO;
+				LIFE_INFOPLIST_FILE = "Config/NudgesInfo.plist";
+				LIFE_VARIANT = c;
+				LIFE_PUBLIC = YES;
+				LIFE_PUBLIC_CONDITION_YES = LIFE_PUBLIC;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) $(LIFE_PUBLIC_CONDITION_$(LIFE_PUBLIC))";
+				LIFE_SIGN = NO;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LIFE_BUNDLE_ID)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		AA0000000000000000000062 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "$(LIFE_APPICON)";
+				CODE_SIGN_ENTITLEMENTS = "$(LIFE_ENTITLEMENTS)";
+				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGNING_ALLOWED = "$(LIFE_SIGN)";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = "$(LIFE_GENERATE_INFOPLIST)";
+				INFOPLIST_FILE = "$(LIFE_INFOPLIST_FILE)";
+				INFOPLIST_KEY_CFBundleDisplayName = "$(LIFE_DISPLAY_NAME)";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Life uses the camera to scan barcodes, read nutrition labels and receipts, and photograph meals you choose to log.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Life reads your steps, weight, workouts, heart rate, active energy, walking and cycling distance and cardio fitness from Apple Health to show your day and fill gaps your wearable misses.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Eden saves the weigh-ins and workouts you log to Apple Health so your other apps stay in step.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Life listens while you hold the orb or talk with Coach, so you can say what you ate, a set, or a question.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Life reads the photos you pick, like a nutrition label, a receipt or a screenshot of an order, to add them to your log or pantry.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Life turns what you say into text so you can log food, workouts and notes by voice.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				LIFE_APPICON = "AppIcon-Next";
+				LIFE_BUNDLE_ID = com.milan.eden.preview;
+				LIFE_DISPLAY_NAME = Eden;
+				LIFE_ENTITLEMENTS = "";
+				LIFE_GENERATE_INFOPLIST = NO;
+				LIFE_INFOPLIST_FILE = "Config/NudgesInfo.plist";
+				LIFE_VARIANT = c;
+				LIFE_PUBLIC = YES;
+				LIFE_PUBLIC_CONDITION_YES = LIFE_PUBLIC;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) $(LIFE_PUBLIC_CONDITION_$(LIFE_PUBLIC))";
+				LIFE_SIGN = NO;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LIFE_BUNDLE_ID)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		AD0000000000000000000061 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = "$(LIFE_WIDGET_ENTITLEMENTS)";
+				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGNING_ALLOWED = "$(LIFE_SIGN)";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Config/EdenWidgets-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				LIFE_BUNDLE_ID = com.milan.eden.preview;
+				LIFE_DISPLAY_NAME = Eden;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LIFE_BUNDLE_ID).widgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		AD0000000000000000000062 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = "$(LIFE_WIDGET_ENTITLEMENTS)";
+				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGNING_ALLOWED = "$(LIFE_SIGN)";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Config/EdenWidgets-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				LIFE_BUNDLE_ID = com.milan.eden.preview;
+				LIFE_DISPLAY_NAME = Eden;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LIFE_BUNDLE_ID).widgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AB0000000000000000000060 /* Build configuration list for PBXNativeTarget "RelayMockupsTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AB0000000000000000000061 /* Debug */,
+				AB0000000000000000000062 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA0000000000000000000060 /* Build configuration list for PBXNativeTarget "RelayMockups" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA0000000000000000000061 /* Debug */,
+				AA0000000000000000000062 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA0000000000000000000070 /* Build configuration list for PBXProject "RelayMockups" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA0000000000000000000071 /* Debug */,
+				AA0000000000000000000072 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AD0000000000000000000060 /* Build configuration list for PBXNativeTarget "EdenWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AD0000000000000000000061 /* Debug */,
+				AD0000000000000000000062 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+/* Begin XCLocalSwiftPackageReference section */
+		AA0000000000000000000092 /* XCLocalSwiftPackageReference "Packages/KokoroSwift" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/KokoroSwift;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		AA0000000000000000000091 /* KokoroSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA0000000000000000000092 /* XCLocalSwiftPackageReference "Packages/KokoroSwift" */;
+			productName = KokoroSwift;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = AA0000000000000000000050 /* Project object */;
+}

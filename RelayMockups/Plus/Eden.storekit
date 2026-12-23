@@ -1,0 +1,69 @@
+{
+  "identifier": "6C856E08-E3B5-4BF7-A094-8D6F08FCDCCC",
+  "nonRenewingSubscriptions": [],
+  "products": [],
+  "settings": {
+    "_locale": "en_US",
+    "_storefront": "USA"
+  },
+  "subscriptionGroups": [
+    {
+      "id": "22524503",
+      "localizations": [],
+      "name": "Eden Plus",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "79.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "6828258338",
+          "introductoryOffer": {
+            "internalID": "3BD192BA-94CC-49C7-B422-DA234F60D82C",
+            "numberOfPeriods": 1,
+            "paymentMode": "free",
+            "subscriptionPeriod": "P1W"
+          },
+          "localizations": [
+            {
+              "description": "Eden Plus, billed yearly.",
+              "displayName": "Eden Plus Yearly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.milan.eden.plus.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Eden Plus Yearly",
+          "subscriptionGroupID": "22524503",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "11.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "6828259689",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Eden Plus, billed monthly.",
+              "displayName": "Eden Plus Monthly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.milan.eden.plus.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Eden Plus Monthly",
+          "subscriptionGroupID": "22524503",
+          "type": "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}
