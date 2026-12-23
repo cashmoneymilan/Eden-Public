@@ -16,6 +16,10 @@ Open **RelayMockups.xcodeproj** in Xcode with an iOS 26 or newer SDK. Select **R
 
 For a physical device use your own signing team, unique identifiers for the app and its widget, and enable the project setting `LIFE_SIGN`. The preview uses the public build flag, an empty server URL, and a separate app identifier. Keep any private signing or service configuration outside Git.
 
+## Verify the preview
+
+On macOS, run `bash scripts/verify-preview.sh path/to/Eden-iOS-unsigned.ipa`. The check runs the app’s launch decision against the settings in the downloaded IPA. It does not install the app.
+
 ## Credits
 
 KokoroSwift and MisakiSwift retain their licenses in Packages. Swift package acknowledgements are in Notices.
