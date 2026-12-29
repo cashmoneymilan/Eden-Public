@@ -19,7 +19,10 @@ struct YouPage: View {
         let tracked = store.lbTrackedPlan
         let done = tracked.filter { store.lbPlanStatus($0).met }.count
         Page(spacing: 22, scrollTarget: scrollTarget) {
-            PageHeader(title: "You", subtitle: subtitle(tiles: tiles, done: done, total: tracked.count), source: .checkIn).askContext(store.careAskContext).appear()
+            Text(subtitle(tiles: tiles, done: done, total: tracked.count))
+                .font(typeScale.subtitle)
+                .foregroundStyle(look.mute)
+                .appear()
 
             YouGoalGrid(tiles: tiles) { tile in open(tile) }.appear(0.02)
 
@@ -64,6 +67,26 @@ struct YouPage: View {
             }
             .buttonStyle(.plain).font(typeScale.body).foregroundStyle(look.accentInk).padding(.horizontal, 4)
             .frame(minHeight: 44)
+        }
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .principal) {
+                Text("You")
+                    .font(typeScale.pageTitle)
+                    .foregroundStyle(look.ink)
+                    .accessibilityAddTraits(.isHeader)
+                    .minimumScaleFactor(0.7)
+                    .lineLimit(1)
+            }
+            .sharedBackgroundVisibility(.hidden)
+            ToolbarItem(placement: .topBarTrailing) {
+                HStack(spacing: 10) {
+                    SettingsButton { store.ui.showSettings = true }
+                    OrbHoldButton(source: .checkIn)
+                }
+                .askContext(store.careAskContext)
+            }
+            .sharedBackgroundVisibility(.hidden)
         }
         .sheet(item: $openGoal) { goal in GoalSheet(goalID: goal.id).protoSheet(look, store: store).presentationDetents([.large]) }
         .sheet(item: $drill) { spec in DrillSheet(spec: spec).protoSheet(look, store: store).presentationDetents([.large]) }

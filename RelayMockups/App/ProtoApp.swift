@@ -71,7 +71,7 @@ struct ProtoRoot: View {
         .tint(look.accentInk)
         .preferredColorScheme(store.settings.preferredScheme)
         .overlay(alignment: .topLeading) {
-            if Variant.current.showsPrototypeUI {
+            if Variant.current.showsPrototypeUI && Variant.current != .c && !LTShell.sampleReview {
                 ProtoMark().environment(\.look, look)
                     .padding(.leading, 38).padding(.top, 46).ignoresSafeArea()
                     .allowsHitTesting(false)
@@ -97,7 +97,7 @@ struct ProtoRoot: View {
                 .tint(look.accentInk)
                 .preferredColorScheme(store.settings.preferredScheme)
                 .overlay(alignment: .topLeading) {
-                    if Variant.current.showsPrototypeUI {
+                    if Variant.current.showsPrototypeUI && Variant.current != .c && !LTShell.sampleReview {
                         ProtoMark().environment(\.look, look).padding(.leading, 38).padding(.top, 46).ignoresSafeArea()
                             .allowsHitTesting(false)
                     }
