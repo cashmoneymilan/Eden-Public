@@ -18,6 +18,10 @@ import Observation
 final class AppStore {
     let clock: Clock
     let food = FoodModel()
+    var localBarcodes: [String: FoodItem] = [:]
+    var whoopScores: [String: Double] = [:]
+    var healthNights: [DayKey: Double] = [:]
+    var healthHRV: [DayKey: Double] = [:]
     var groceries = GroceryModel()
     let training: TrainingModel
     let care = CareModel()
@@ -28,7 +32,12 @@ final class AppStore {
     let settings: SettingsModel
     let ui = UIRouter()
     /// What Eden remembers, available offline and synced to the signed-in account.
-    let memory = EdenMemory()
+    let memory: EdenMemory
+    let personalDirectory: URL?
+    var personal: Bool { personalDirectory != nil }
+    var hasRealRecords: Bool { personal || usesLiveData }
+    private(set) var unreadableDiary = false
+    static var personalRoot: URL { fileURL.deletingLastPathComponent().appendingPathComponent("EdenPersonal", isDirectory: true) }
     let goalSuggestionPrefs: GoalSuggestionPrefs
     /// See `OpenItems.forDisplay`. Not observed and not persisted.
     @ObservationIgnored var openItemsDisplayCache: (key: String, items: [OpenItem])?
@@ -67,7 +76,10 @@ final class AppStore {
     @ObservationIgnored private var saveTask: Task<Void, Never>?
     @ObservationIgnored private var loaded = false
 
-    init(usesLiveData: Bool = Variant.current.usesLiveData, persists: Bool = true, liveStore: LiveStore? = nil, clock: Clock = Clock(), settings: SettingsModel? = nil) {
+    init(usesLiveData: Bool = Variant.current.usesLiveData, persists: Bool = true, liveStore: LiveStore? = nil, clock: Clock = Clock(), settings: SettingsModel? = nil, personalDirectory: URL? = nil) {
+        precondition(personalDirectory == nil || !usesLiveData)
+        self.personalDirectory = personalDirectory
+        memory = EdenMemory(url: persists ? (personalDirectory?.appendingPathComponent("memory.json") ?? EdenMemory.defaultURL) : nil)
         training = TrainingModel(restBell: persists ? .live() : nil)
         self.settings = settings ?? SettingsModel(defaults: persists ? .standard : UserDefaults(suiteName: "peptide-tests-" + UUID().uuidString)!)
         todayLayout = TodayLayout(defaults: persists && !LaunchArgs.has("--engine-demo") ? .standard : nil)
@@ -76,18 +88,22 @@ final class AppStore {
         openItemPrefs = OpenItemPrefs(defaults: persists ? .standard : nil)
         self.usesLiveData = usesLiveData
         self.persists = persists
-        body = BodyModel(liveMode: usesLiveData)
+        body = BodyModel(liveMode: usesLiveData || personalDirectory != nil)
         live = usesLiveData ? (liveStore ?? (persists ? LiveStore() : nil)) : nil
-        plus = PlusStore(live: live, defaults: persists ? .standard : nil)
+        plus = PlusStore(live: live, defaults: persists ? .standard : nil, publicBuild: AppIdentity.isPublic && Variant.current.usesLiveData && usesLiveData)
         if live != nil { liveWriter = LiveWriter(store: self) }
         _capture = CaptureController(store: self)
         _coach = ScriptedCoachEngine(store: self)
-        _chat = ChatEngine(store: self, fileURL: persists ? ChatEngine.defaultURL : nil, pruneOnLoad: false)
+        _chat = ChatEngine(store: self, fileURL: persists ? (personalDirectory?.appendingPathComponent("chat.json") ?? ChatEngine.defaultURL) : nil, pruneOnLoad: false)
         care.clock = clock
         care.todayLayout = todayLayout
-        if let p = UserDefaults.standard.string(forKey: "pretend"), let pr = Pretend(rawValue: p) { clock.pretend = pr }
+        if personal { clock.pretend = .now }
+        if !personal, let p = UserDefaults.standard.string(forKey: "pretend"), let pr = Pretend(rawValue: p) { clock.pretend = pr }
         if LaunchArgs.has("--reset") || !load() {
-            if usesLiveData { clearLiveModels() } else { seed() }
+            if personal && FileManager.default.fileExists(atPath: storeURL.path) {
+                unreadableDiary = true
+            }
+            if hasRealRecords { clearLiveModels() } else { seed() }
             save()
         }
         self.settings.migrateDoseCalculator(care: care)
@@ -126,6 +142,10 @@ final class AppStore {
     }
 
     private func performRefresh() async {
+        if personal {
+            if UserDefaults.standard.bool(forKey: "eden.health.read") { await readPersonalHealth() }
+            return
+        }
         guard let live, live.signedIn else { return }
         // Apple Health lives on the phone: read it every time, even when the server pass below is skipped because a
         // sync is already running (opening the app starts one, so Health used to be skipped on every reopen).
@@ -165,7 +185,7 @@ final class AppStore {
 
     /// Restores every area to its sample seed (settings are kept).
     func seed() {
-        guard !usesLiveData else { clearLiveModels(); return }
+        guard !personal else { return }; guard !usesLiveData else { clearLiveModels(); return }
         food.seed(clock: clock)
         groceries = .sample(day: clock.key(-1))
         training.seed(clock: clock)
@@ -201,6 +221,8 @@ final class AppStore {
 
     nonisolated struct Snapshot: Codable {
         var version = 1
+        var whoopScores: [String: Double]? = nil
+        var localBarcodes: [String: FoodItem]? = nil
         var food: FoodModel.Data
         var training: TrainingModel.Data
         var care: CareModel.Data
@@ -212,7 +234,7 @@ final class AppStore {
         var pendingLabelResolutions: [String: String]? = nil
     }
 
-    var snapshot: Snapshot { Snapshot(food: food.data, training: training.data, care: care.data, body: body.data, liveExtras: usesLiveData ? liveExtras : nil, liveWrites: usesLiveData ? liveWrites : nil, activity: activity.entries, groceries: groceries, pendingLabelResolutions: pendingLabelResolutions) }
+    var snapshot: Snapshot { Snapshot(whoopScores: whoopScores, localBarcodes: localBarcodes, food: food.data, training: training.data, care: care.data, body: body.data, liveExtras: hasRealRecords ? liveExtras : nil, liveWrites: usesLiveData ? liveWrites : nil, activity: activity.entries, groceries: groceries, pendingLabelResolutions: pendingLabelResolutions) }
 
     static var fileURL: URL {
         let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
@@ -221,24 +243,27 @@ final class AppStore {
 
     // Keep old sample caches out of live variants, including simulator --variant overrides.
     private var storeURL: URL {
-        usesLiveData ? Self.fileURL.deletingLastPathComponent().appendingPathComponent("life-proto-live-store.json") : Self.fileURL
+        if let personalDirectory { return personalDirectory.appendingPathComponent("diary.json") }
+        return usesLiveData ? Self.fileURL.deletingLastPathComponent().appendingPathComponent("life-proto-live-store.json") : Self.fileURL
     }
 
     @discardableResult
     func load() -> Bool {
         guard persists, let data = try? Data(contentsOf: storeURL),
               let snap = try? JSONDecoder.proto.decode(Snapshot.self, from: data), snap.version == 1 else { return false }
+        whoopScores = snap.whoopScores ?? [:]
+        localBarcodes = snap.localBarcodes ?? [:]
         liveExtras = snap.liveExtras ?? LiveExtras()
         liveWrites = snap.liveWrites ?? []
         pendingLabelResolutions = snap.pendingLabelResolutions ?? [:]
         activity.load(snap.activity ?? [])
-        groceries = snap.groceries ?? (usesLiveData ? GroceryModel() : .sample(day: clock.key(-1)))
+        groceries = snap.groceries ?? (hasRealRecords ? GroceryModel() : .sample(day: clock.key(-1)))
         food.load(snap.food); training.load(snap.training); care.load(snap.care); body.load(snap.body)
         return true
     }
 
     func save() {
-        guard persists else { return }
+        guard persists, !unreadableDiary else { return }
         let value = snapshot, url = storeURL
         snapshotWriter.schedule {
             try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)

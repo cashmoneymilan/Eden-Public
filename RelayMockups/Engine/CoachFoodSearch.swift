@@ -44,6 +44,8 @@ extension ToolRunner {
             if store.usesLiveData {
                 guard let live = store.live else { throw EngineSpecError.invalid("Food search is unavailable.") }
                 rows = try await live.searchFoods(query)
+             } else if store.personal {
+                throw EngineSpecError.invalid("No verified product lookup is connected. Ask for the nutrition label or barcode entry.")
             } else { rows = DemoFoodSearch.candidates(query: query) }
             try Task.checkCancellation()
             var found: [[String: Any]] = []

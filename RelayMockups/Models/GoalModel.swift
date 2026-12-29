@@ -167,7 +167,7 @@ enum GoalProgress {
             let checks = store.care.goalValues.filter { goal.ownsCheck($0.goalID) && $0.day == day }
             return checks.isEmpty ? nil : checks.reduce(0) { $0 + $1.value }
         case .steps: return store.body.day(day).flatMap { $0.steps >= 0 ? Double($0.steps) : nil } ?? store.healthSteps.days[day].map(Double.init)
-        case .sleep_h: return store.body.day(day).flatMap { $0.sleepHours > 0 && $0.sleepHours.isFinite ? $0.sleepHours : nil }
+        case .sleep_h: return store.healthNights[day] ?? store.body.day(day).flatMap { $0.sleepHours > 0 && $0.sleepHours.isFinite ? $0.sleepHours : nil }
         case .protein_g, .kcal, .fibre_g, .sodium_mg, .carbs_g, .fat_g:
             guard !store.food.entries(on: day).isEmpty else { return nil }
             let totals = store.totalsSoFar(day)

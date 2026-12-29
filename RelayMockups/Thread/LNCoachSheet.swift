@@ -52,7 +52,7 @@ struct LNCoachSheet: View {
         if store.chat.temporarySince != nil { return "Temporary chat · not saved, memory off" }
         if store.chat.demoTransport != nil { return "Demo replies · canned, not ChatGPT" }
         if let transport = store.chat.transport { return transport.label }
-        return store.usesLiveData ? "Connect ChatGPT in Settings" : "Scripted · sample data"
+        return store.hasRealRecords ? "Connect ChatGPT in Settings" : "Scripted · sample data"
     }
 
     var header: some View {

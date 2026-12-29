@@ -22,7 +22,7 @@ struct SettingsView: View {
                 VStack(alignment: .leading, spacing: 24) {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("Settings").font(typeScale.pageTitle).foregroundStyle(look.ink)
-                        if Variant.current.showsPrototypeUI {
+                        if !store.personal && Variant.current.showsPrototypeUI {
                             Text("\(Variant.current.appName) · \(Variant.current.pitch)").font(typeScale.subtitle).foregroundStyle(look.mute)
                         }
                     }
@@ -35,6 +35,17 @@ struct SettingsView: View {
                     }
 
                     SettingGroup(title: "You") {
+                        if store.personal {
+                            NavigationLink { PersonalHealthPage() } label: {
+                                SettingRow(symbol: "heart", title: "Apple Health", value: "Permissions")
+                            }.buttonStyle(.plain)
+                            NavigationLink { ChatGPTSettingsView() } label: {
+                                SettingRow(symbol: "person", title: "ChatGPT", value: store.chat.connection.isConnected ? "Connected" : "Connect")
+                            }.buttonStyle(.plain)
+                            NavigationLink { ProviderPage() } label: {
+                                SettingRow(symbol: "sparkles", title: "AI provider", value: store.chat.transport?.label ?? "Offline")
+                            }.buttonStyle(.plain)
+                        }
                         NavigationLink { GoalsPage() } label: {
                             SettingRow(symbol: "target", title: "Goals & targets", value: targetsValue)
                         }.buttonStyle(.plain)
@@ -47,7 +58,7 @@ struct SettingsView: View {
                     }
 
                     SettingGroup(title: "Eden") {
-                        if AppIdentity.isPublic { PlusSettingsRow(plus: store.plus) }
+                        if AppIdentity.isPublic && store.live != nil { PlusSettingsRow(plus: store.plus) }
                         HStack(spacing: 12) {
                             OrbView(state: .idle, size: 18, animated: false).frame(width: 22)
                             Text("Use Eden").font(typeScale.body).foregroundStyle(look.ink)
@@ -58,7 +69,7 @@ struct SettingsView: View {
                         .padding(.vertical, 8)
                         if settings.edenEnabled {
                             NavigationLink { CoachEnginePicker() } label: {
-                                SettingRow(symbol: "sparkles", title: "Answers from", value: settings.coachEngine.title)
+                                SettingRow(symbol: "sparkles", title: "Answers from", value: store.personal ? (store.chat.transport?.label ?? "Offline") : settings.coachEngine.title)
                             }.buttonStyle(.plain)
                             NavigationLink { CoachVoicePicker() } label: {
                                 SettingRow(symbol: "waveform", title: "Voice", value: voiceValue)
@@ -149,7 +160,7 @@ struct SettingsView: View {
                         }
                     }
 
-                    if Variant.current.showsPrototypeUI { prototypeSections }
+                    if !store.personal && Variant.current.showsPrototypeUI { prototypeSections }
 
                     Text(versionLine).font(typeScale.caption).foregroundStyle(look.faint)
                         .frame(maxWidth: .infinity).padding(.top, 4)

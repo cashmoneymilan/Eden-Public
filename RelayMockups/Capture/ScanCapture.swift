@@ -3,8 +3,9 @@ import VisionKit
 
 /// Live lookup or the unchanged Life A sample scanner, selected once by the variant.
 struct ScanCapture: View {
+    @Environment(AppStore.self) private var store
     var body: some View {
-        if Variant.current.usesLiveData { LiveBarcodeCapture() }
+        if store.personal { PersonalBarcode() } else if Variant.current.usesLiveData { LiveBarcodeCapture() }
         else { SampleScanCapture() }
     }
 }
@@ -195,5 +196,47 @@ struct BarcodeScanner: UIViewControllerRepresentable {
                 }
             }
         }
+    }
+}
+
+private struct PersonalBarcode: View {
+    @Environment(AppStore.self) private var store
+    @State private var code = ""
+    @State private var name = ""
+    @State private var serving = ""
+    @State private var values = ["","","",""]
+    var body: some View {
+        Form {
+            if code.isEmpty && DataScannerViewController.isSupported && DataScannerViewController.isAvailable {
+                BarcodeScanner { code = $0 }.frame(height: 300)
+            }
+            TextField("Barcode", text: $code).keyboardType(.numberPad)
+                .onChange(of: code) { _, newCode in
+                    let item = store.localBarcodes[newCode]
+                    name = item?.name ?? ""; serving = item?.amount ?? ""
+                    values = item.map { [$0.kcal,$0.protein,$0.carbs,$0.fat].map { $0.formatted(.number.grouping(.never)) } } ?? ["","","",""]
+                }
+            if (8...14).contains(code.count), code.allSatisfy(\.isNumber) {
+                Section(store.localBarcodes[code] == nil ? "New product · enter the label once" : "Saved on this iPhone") {
+                    TextField("Product name", text: $name)
+                    TextField("One serving", text: $serving)
+                    ForEach(0..<4, id: \.self) { i in
+                        LabeledContent(["Calories","Protein (g)","Carbs (g)","Fat (g)"][i]) {
+                            TextField("Required", text: $values[i]).keyboardType(.decimalPad)
+                        }
+                    }
+                    let n = values.compactMap { try? Double($0, format: .number) }
+                    if n.count == 4 && n.allSatisfy({ $0.isFinite && $0 >= 0 }) && !name.isEmpty && !serving.isEmpty {
+                        Button("Save and log one serving") {
+                            let item = FoodItem(name: name, amount: serving, kcal: n[0], protein: n[1], carbs: n[2], fat: n[3], source: .barcode)
+                            store.localBarcodes[code] = item
+                            store.food.add(FoodEntry(day: store.todayKey, meal: .at(store.now), time: store.now, items: [item]))
+                            store.save()
+                            store.ui.showCaptureSheet = false
+                        }
+                    }
+                }
+            }
+        }.navigationTitle("Scan")
     }
 }

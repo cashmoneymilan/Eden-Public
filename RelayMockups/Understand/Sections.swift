@@ -11,7 +11,7 @@ struct BodyView: View {
     @Environment(\.look) var look
     var body: some View {
         let b = store.body
-        let composition = store.usesLiveData ? store.healthSteps.bodyComposition : b.sampleComposition
+        let composition = store.hasRealRecords ? store.healthSteps.bodyComposition : b.sampleComposition
         let weighIns = store.metricSeries(.weight, days: 30).reversed().compactMap { point in
             BodyWeighInRow(point: point, bodyFatPercent: composition[point.day]?.bodyFatPercent, unit: store.weightUnit)
         }

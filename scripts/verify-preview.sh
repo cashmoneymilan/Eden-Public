@@ -17,7 +17,7 @@ precondition(Variant.current.appName == "Eden")
 precondition(AppIdentity.isPublic)
 precondition(!Variant.current.usesLiveData)
 precondition(LaunchArgs.all.isEmpty)
-print("PASS: the preview selects the sample diary and ignores debug launch options.")
+print("PASS: the public build has no private server configuration and ignores debug launch options.")
 SWIFT
 swiftc -D LIFE_PUBLIC RelayMockups/App/Variant.swift build/acceptance/main.swift \
   -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __info_plist -Xlinker build/acceptance/Info.plist \

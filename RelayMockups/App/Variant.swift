@@ -41,7 +41,7 @@ enum Variant: String {
         case .d: "A page Eden composes"
         }
     }
-    /// A checkout without a configured service always opens the sample diary.
+    /// A public checkout uses the independent diary without a configured server.
     /// `--sample-data` (DEBUG only) shows a live variant on sample data, for simulator screenshots.
     var usesLiveData: Bool {
         guard let server = Bundle.main.object(forInfoDictionaryKey: "LifeServerURL") as? String,

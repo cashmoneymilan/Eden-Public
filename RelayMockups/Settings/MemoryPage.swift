@@ -7,6 +7,7 @@ struct MemoryPage: View {
     private var typeScale: TypeScale { TypeScale(factor: fontScale) }
     @Environment(AppStore.self) private var store
     @Environment(\.look) private var look
+    @AppStorage("eden.learn") private var learning = true
     @State private var draft = ""
     @State private var kind: MemoryItem.Kind = .goal
     @State private var editing: MemoryItem?
@@ -17,6 +18,7 @@ struct MemoryPage: View {
             VStack(alignment: .leading, spacing: 22) {
                 DetailHeader(title: "What Eden remembers",
                              subtitle: memorySubtitle).appear()
+                if store.personal { Toggle("Learn preferences automatically", isOn: $learning) }
                 addPanel
                 if store.memory.items.isEmpty {
                     Text("Tell Eden things that should always shape its advice: a goal date, an injury, your training days, foods you avoid. You can also say \"remember that…\" in a conversation.")

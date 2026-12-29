@@ -151,3 +151,47 @@ final class EdenMemory {
         return String(t.prefix(maxLength))
     }
 }
+
+extension EdenMemory {
+    func relevant(to question: String) -> String {
+        func terms(_ s: String) -> Set<String> {
+            Set(s.lowercased().split { !$0.isLetter }.map(String.init).filter { $0.count > 3 })
+                .subtracting(["what","when","where","would","could","should","have","this","that","with","about","from","your","than","more","today","make","last","week"])
+        }
+        let wanted = terms(question)
+        return items.filter { !terms($0.text).isDisjoint(with: wanted) }.prefix(4)
+            .map { "- " + $0.text }.joined(separator: "\n")
+    }
+}
+
+extension EdenMemory {
+    static var learning: Bool { UserDefaults.standard.object(forKey: "eden.learn") as? Bool ?? true }
+    func observePreference(_ text: String, at date: Date) {
+        guard Self.learning, items.count < Self.maxItems else { return }
+        let phrase = text.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: ".! "))
+        // Only recognize explicit low-risk preferences. Freeform notes still require approval.
+        let safe = ["i prefer morning workouts","i prefer evening workouts","i prefer short workouts",
+                    "i prefer metric units","i prefer imperial units","i prefer quick meals","i prefer short answers"]
+        guard safe.contains(phrase), !items.contains(where: { $0.text.lowercased() == phrase }) else { return }
+        apply(.add(MemoryItem(text: phrase, kind: .preference, added: date, byEden: true)))
+    }
+}
+
+extension AppStore {
+    func diaryAnswer(_ text: String) -> String? {
+        let question = text.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: " ?."))
+        switch question {
+        case "what am i putting off", "which goals am i putting off":
+            let goals = care.goals.filter { $0.scheduled(on: todayKey) && !GoalProgress.today($0,self).met }
+            guard !goals.isEmpty else { return "I don’t see any unfinished goals scheduled for today." }
+            return "Still open today · " + goals.map(\.title).joined(separator: ", ") + ". I can see what’s unfinished, but I don’t know why."
+        case "did i hit my sleep goal", "did i beat my sleep goal":
+            guard let goal = care.goals.first(where: { $0.target?.metric == .sleep_h && $0.target?.period == .day && $0.target?.direction == .at_least && $0.scheduled(on: todayKey) }),
+                  let hours = GoalProgress.today(goal,self).current, let target = goal.target else { return "I need a nightly sleep goal and a sleep reading for last night to compare them." }
+            let minutes = Int((hours * 60).rounded()) - Int((target.value * 60).rounded())
+            if minutes == 0 { return "You met your sleep goal to the minute." }
+            return "You were \(abs(minutes)) minute\(abs(minutes) == 1 ? "" : "s") \(minutes > 0 ? "over" : "under") your sleep goal last night."
+        default: return nil
+        }
+    }
+}

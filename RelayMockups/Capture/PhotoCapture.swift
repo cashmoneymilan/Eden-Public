@@ -6,7 +6,8 @@ import UIKit
 struct PhotoCapture: View {
     @Environment(AppStore.self) private var store
     var body: some View {
-        if Variant.current.usesLiveData { LivePhotoCapture() }
+        if store.personal { PersonalPlate() }
+        else if Variant.current.usesLiveData { LivePhotoCapture() }
         else { SamplePhotoCapture().plusGated("A meal or plate", store: store) }
     }
 }
@@ -298,5 +299,27 @@ struct CapturePlaceholder: View {
             Spacer()
         }
         .padding(.horizontal, 20).padding(.top, 8)
+    }
+}
+
+private struct PersonalPlate: View {
+    @Environment(AppStore.self) private var store
+    @State private var selection: PhotosPickerItem?
+    @State private var error = ""
+    var body: some View {
+        Form {
+            PhotosPicker("Choose a meal or label photo", selection: $selection, matching: .images)
+                .task(id: selection) {
+                    guard let selection else { return }
+                    guard store.chat.photoProvider != nil else { error = "Allow photos under Settings → AI provider."; return }
+                    guard let bytes = try? await selection.loadTransferable(type: Data.self),
+                          let image = UIImage(data: bytes), let jpeg = image.jpegData(compressionQuality: 0.75),
+                          !Task.isCancelled, store.chat.send("Read this meal or label. Use printed values if available. Ask about missing portions before proposing a log. Mark estimates.", photo: jpeg, thumb: nil)
+                    else { error = "Couldn’t send this photo. Check the connection or log manually."; return }
+                    store.ui.showCaptureSheet = false
+                    store.ui.showCoach = true
+                }
+            if !error.isEmpty { Text(error) }
+        }.navigationTitle("Food photo")
     }
 }

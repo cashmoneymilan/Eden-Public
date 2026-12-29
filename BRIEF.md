@@ -1,14 +1,16 @@
 # Eden
 
 ## Goal
-An iPhone diary for food, training and daily routines. This public preview runs on sample data.
+An independent iPhone diary for sleep, nutrition, workouts and goals. Accuracy and useful everyday actions come first.
 
 ## Status
-The public preview compiled for Simulator and iPhone. The compiled settings select Eden with a blank server and no dose calculator. The downloaded IPA matched its checksum. The configuration test ran the startup decision against the packaged settings. UI and physical-device testing remain open.
+The development build adds personal storage, an optional temporary demo, first goal setup, local answers, provider choices, selective health import and manual export. The original 0.1.0 package remains a sample. See README for limits.
 
 ## Decisions
-Explore Today and Food with the sample diary. This preview is separate from the live health service. It requires iOS 26 and personal signing. The iOS 26+ IPA is unsigned. It requires your own signing and provisioning before installation. It has been built and archive-checked, but has not been run on a physical device.
+Keep personal data separate from examples and the private service. Ask before external photo analysis. Use observed facts for totals, leave unknowns missing and confirm uncertain quantities. MIT for original code. Prefer TestFlight for the public beta once verified.
+
+## Open work
+Test physical installation, provider requests, wearable permissions, real WHOOP sign-in, privacy boundaries and long-term diary upgrades. Check edits and deletions after manual export. Verify model asset rights before broader distribution.
 
 ## Parked
-Physical device validation, personal account onboarding and integrations.
-
+Further native wearable integrations beyond Apple Health and WHOOP.

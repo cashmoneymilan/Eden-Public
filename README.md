@@ -1,14 +1,22 @@
 # Eden
 
-An iPhone diary for food, training and daily routines. This public preview runs on sample data.
+An iPhone diary for meals, movement and goals. This is an experimental build. Test with non-sensitive entries first. The original [v0.1.0 download](https://github.com/cashmoneymilan/Eden-Public/releases/tag/v0.1.0) is a separate sample-only preview.
 
-[Get the preview](https://github.com/cashmoneymilan/Eden-Public/releases/latest)
+## Start a diary
 
-## Explore a day
+Choose **Start my diary**, pick a first goal or skip setup, then log a meal in Food. Reopen Eden to check the entry. **Explore with sample data** uses a separate temporary diary. Existing sample records are not migrated. Keep your own backup before changing builds. Uninstalling the app can remove local entries.
 
-Open **Today**, switch to **Food** and log a meal in the sample diary. Check how the day changes, then edit the entry. The preview starts with sample records so you can explore it without connecting a health account. Use it for evaluation and keep real health information out of the preview and issue reports.
+## Connections
 
-The public project opens the Eden interface with the private service disconnected. It does not include a production server, a personal workbook, Apple Health provisioning, a wearable connection or a paid subscription. Features that depend on those services are outside this preview.
+- Apple Health is optional. Grant read access for the measurements you want. In Settings → Apple Health select which categories to export and tap Save. This sends existing entries in those categories. Changes are not continuously synchronized. Deleting a diary entry does not remove a prior Health export.
+- Choose ChatGPT and sign in with an eligible account, or use AI provider settings for Claude, Gemini or a custom HTTPS OpenAI-compatible base URL. Supply your own model ID and credentials. Provider fees may apply. Keys are stored in the device Keychain. Changing the selection leaves existing Keychain entries intact.
+- The chosen service can receive your question, relevant memories, context and tool results. Only allow a service you trust. Photos require a separate opt-in. Check all portions before saving. If a provider is unavailable, text requests can use Apple Intelligence on supported phones. Logging and local charts work without a model.
+- Barcode lookup uses labels you enter on this phone. Check each label. Automatic memory currently recognizes a limited set of routine and preference phrases. Review saved notes in Settings.
+- Direct WHOOP import requires a separately configured broker. It imports recent scored recoveries on demand. See [broker setup](WhoopBroker/README.md).
+
+## Test status
+
+Simulator checks do not establish device signing, real Health exports or access to model providers. No public TestFlight invitation is available yet. For sideloading, an unsigned IPA requires signing with a compatible provisioning profile, including HealthKit. An installer that removes the entitlement can break Health access. Prefer building with Xcode until device checks are complete. Keep credentials, personal logs and images out of bug reports.
 
 ## Build
 
@@ -16,15 +24,10 @@ Open **RelayMockups.xcodeproj** in Xcode with an iOS 26 or newer SDK. Select **R
 
 For a physical device use your own signing team, unique identifiers for the app and its widget, and enable the project setting `LIFE_SIGN`. The preview uses the public build flag, an empty server URL, and a separate app identifier. Keep any private signing or service configuration outside Git.
 
-## Verify the preview
+## Verification
 
-On macOS, run `bash scripts/verify-preview.sh path/to/Eden-iOS-unsigned.ipa`. The check runs the app’s launch decision against the settings in the downloaded IPA. It does not install the app.
+Run the RelayMockups scheme tests on an iPhone simulator and the Node tests under WhoopBroker. The package check in scripts/verify-preview.sh only verifies build settings. It cannot confirm installation or connectivity.
 
-## Credits
+## License
 
-KokoroSwift and MisakiSwift retain their licenses in Packages. Swift package acknowledgements are in Notices.
-
-## iPhone download
-
-The iOS 26+ IPA is unsigned. It requires your own signing and provisioning before installation. It has been built and archive-checked, but has not been run on a physical device. The source project is the easiest route for Xcode users.
-
+Original Eden code is available under [MIT](LICENSE). The Eden name, icons and branding are excluded. Third-party software and model assets retain their own terms. See Notices and the licenses under Packages.

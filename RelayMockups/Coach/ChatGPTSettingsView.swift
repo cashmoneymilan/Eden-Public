@@ -12,7 +12,7 @@ struct ChatGPTSettingsView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
-                DetailHeader(title: "ChatGPT", subtitle: conn.isConnected ? "Connected · Eden uses your plan" : "Not connected · Eden is scripted").appear()
+                DetailHeader(title: "ChatGPT", subtitle: conn.isConnected ? "Connected · Eden uses your plan" : "Not connected").appear()
                 if conn.isConnected { connected } else { notConnected }
                 if let issue = conn.issue {
                     HStack(alignment: .firstTextBaseline, spacing: 8) {

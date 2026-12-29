@@ -130,7 +130,7 @@ extension ToolRunner {
     func kitchen() async -> ToolOutcome {
         do {
             let snapshot: JSONValue
-            if store.usesLiveData {
+            if store.hasRealRecords {
                 guard let live = store.live else { throw EngineSpecError.invalid("Kitchen is unavailable.") }
                 snapshot = try await live.foodRead("/api/native/kitchen")
             } else { snapshot = GroceryNutrition.sampleKitchen }
@@ -160,9 +160,9 @@ extension ToolRunner {
                   CFGetTypeID(grams) != CFBooleanGetTypeID() else { throw EngineSpecError.missing("food_id and grams") }
             return .init(foodID: id, grams: grams.doubleValue)
         }
-        let labels = kitchenLabels + GroceryNutrition.labels(in: store.usesLiveData ? .array(store.liveExtras.foods ?? []) : GroceryNutrition.sampleKitchen)
+        let labels = kitchenLabels + GroceryNutrition.labels(in: store.hasRealRecords ? .array(store.liveExtras.foods ?? []) : GroceryNutrition.sampleKitchen)
         let total = try GroceryNutrition.total(portions, labels: labels, pantry: store.groceries.pantry)
         return ["kcal": total.kcal, "protein_g": total.protein, "carbs_g": total.carbs, "fat_g": total.fat,
-                "source": store.usesLiveData ? "Food label totals calculated on this iPhone" : "Sample food label totals calculated on this iPhone"]
+                "source": store.hasRealRecords ? "Food label totals calculated on this iPhone" : "Sample food label totals calculated on this iPhone"]
     }
 }

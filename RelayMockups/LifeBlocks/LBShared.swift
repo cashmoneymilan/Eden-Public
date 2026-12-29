@@ -14,7 +14,7 @@ extension AppStore {
         return " · " + f.string(from: d.date)
     }
     /// Today's steps: Apple Health on the phone in the live apps, the body series in the sample ones.
-    var lbStepsToday: Int? { usesLiveData ? healthSteps.days[todayKey] : body.day(todayKey)?.steps }
+    var lbStepsToday: Int? { hasRealRecords ? healthSteps.days[todayKey] : body.day(todayKey)?.steps }
 
     /// Plan items ticked today: data-backed ones from the data, the rest from taps.
     var lbPlanDone: Int { lbTrackedPlan.filter { lbPlanStatus($0).met }.count }

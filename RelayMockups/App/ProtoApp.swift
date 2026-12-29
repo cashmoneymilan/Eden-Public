@@ -8,9 +8,9 @@ struct ProtoApp: App {
         #if DEBUG
         let sampleClock = LaunchArgs.has("--goals-sample") && !Variant.current.usesLiveData
             ? Clock(realNow: { GoalProgress.date("2026-10-12")!.addingTimeInterval(20.5 * 3600) }) : Clock()
-        let store = AppStore(clock: sampleClock)
+        let store = AppStore(clock: sampleClock, personalDirectory: AppIdentity.isPublic ? AppStore.personalRoot : nil)
         #else
-        let store = AppStore()
+        let store = AppStore(personalDirectory: AppIdentity.isPublic ? AppStore.personalRoot : nil)
         #endif
         _store = State(initialValue: store)
         if let live = store.live, !live.visualAudit {
@@ -29,9 +29,9 @@ struct ProtoApp: App {
     var body: some Scene {
         WindowGroup {
             #if DEBUG
-            if WidgetGallery.isOn { WidgetGallery().environment(store) } else if let id = L3.id { L3Root(id: id).environment(store) } else if let id = L4.id { L4Root(id: id).environment(store) } else if let id = R2Chat.id { R2ChatRoot(id: id).environment(store) } else if let p = LBGallery.page { LBGalleryRoot(page: p).environment(store) } else { ProtoRoot(diagnostics: crashReports?.queue).environment(store) }
+            if WidgetGallery.isOn { WidgetGallery().environment(store) } else if let id = L3.id { L3Root(id: id).environment(store) } else if let id = L4.id { L4Root(id: id).environment(store) } else if let id = R2Chat.id { R2ChatRoot(id: id).environment(store) } else if let p = LBGallery.page { LBGalleryRoot(page: p).environment(store) } else { EdenEntry(diagnostics: crashReports?.queue).environment(store) }
             #else
-            ProtoRoot(diagnostics: crashReports?.queue).environment(store)
+            EdenEntry(diagnostics: crashReports?.queue).environment(store)
             #endif
         }
     }

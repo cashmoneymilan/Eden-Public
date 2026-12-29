@@ -16,12 +16,12 @@ final class LiveHealthSteps {
     private(set) var vo2Max: (at: Date, value: Double)?
     /// When Life last read Apple Health (Settings shows it, so a quiet Health is visible).
     private(set) var lastRead: Date?
-    @ObservationIgnored private let health = HKHealthStore()
+    @ObservationIgnored let health = HKHealthStore()
     @ObservationIgnored private var weightObserver: HKObserverQuery?
     @ObservationIgnored private var weightReadGeneration = 0
     @ObservationIgnored private let refreshPass = RefreshCoalescer()
     // v4 adds body fat, lean mass and BMI to the existing reads.
-    private static let requestedKey = "live-health-read-requested-v4"
+    private static let requestedKey = "eden-health-read-requested-v5"
     @ObservationIgnored private var requested = UserDefaults.standard.bool(forKey: LiveHealthSteps.requestedKey)
 
     #if DEBUG
@@ -36,7 +36,7 @@ final class LiveHealthSteps {
     }
 
     private func read(now: Date, observationDate: (@MainActor () -> Date?)?, weightsChanged: (@MainActor () -> Void)?) async {
-        guard Variant.current.usesLiveData, HKHealthStore.isHealthDataAvailable() else { return }
+        guard (Variant.current.usesLiveData || (AppIdentity.isPublic && UserDefaults.standard.bool(forKey: "eden.health.read"))), HKHealthStore.isHealthDataAvailable() else { return }
         let type = HKQuantityType(.stepCount)
         if !requested, !LaunchArgs.has("--no-permission-prompts") {
             requested = true
@@ -44,7 +44,7 @@ final class LiveHealthSteps {
             let read: Set<HKObjectType> = [type, HKQuantityType(.bodyMass), HKObjectType.workoutType(),
                 HKQuantityType(.bodyFatPercentage), HKQuantityType(.leanBodyMass), HKQuantityType(.bodyMassIndex),
                 HKQuantityType(.heartRate), HKQuantityType(.activeEnergyBurned), HKQuantityType(.vo2Max),
-                HKQuantityType(.distanceWalkingRunning), HKQuantityType(.distanceCycling)]
+                HKQuantityType(.distanceWalkingRunning), HKQuantityType(.distanceCycling), HKCategoryType(.sleepAnalysis), HKQuantityType(.heartRateVariabilitySDNN)]
             do { try await health.requestAuthorization(toShare: [], read: read) } catch { return }
         }
         let calendar = Calendar.current
@@ -95,7 +95,7 @@ final class LiveHealthSteps {
             let query = HKSampleQuery(sampleType: .workoutType(), predicate: predicate, limit: 300,
                                       sortDescriptors: [NSSortDescriptor(key: HKSampleSortIdentifierStartDate, ascending: true)]) { _, samples, error in
                 guard error == nil, let workouts = samples as? [HKWorkout] else { continuation.resume(returning: nil); return }
-                let out = workouts.filter(isFromWatch).map { w -> WhoopWorkout in
+                let out = workouts.filter { $0.sourceRevision.source.bundleIdentifier != Bundle.main.bundleIdentifier && (AppIdentity.isPublic || isFromWatch($0)) }.map { w -> WhoopWorkout in
                     let hr = w.statistics(for: HKQuantityType(.heartRate))
                     let bpm = HKUnit.count().unitDivided(by: .minute())
                     let kcal = w.statistics(for: HKQuantityType(.activeEnergyBurned))?.sumQuantity()?.doubleValue(for: .kilocalorie())
@@ -105,7 +105,7 @@ final class LiveHealthSteps {
                         sport: sportName(w.workoutActivityType), strain: nil, kcal: kcal.flatMap { $0.isFinite && $0 >= 0 ? $0 : nil },
                         avgHR: hr?.averageQuantity().map { Int($0.doubleValue(for: bpm).rounded()) },
                         maxHR: hr?.maximumQuantity().map { Int($0.doubleValue(for: bpm).rounded()) },
-                        zoneMinutes: nil, distanceMeters: meters.flatMap { $0.isFinite && $0 > 0 ? $0 : nil }, source: "Apple Watch")
+                        zoneMinutes: nil, distanceMeters: meters.flatMap { $0.isFinite && $0 > 0 ? $0 : nil }, source: isFromWatch(w) ? "Apple Watch" : w.sourceRevision.source.name)
                 }
                 continuation.resume(returning: out)
             }
@@ -182,7 +182,7 @@ final class LiveHealthSteps {
             .mapValues { (at: $0.at, lb: $0.value) }
     }
 
-    nonisolated private static func dailyQuantities(
+    nonisolated static func dailyQuantities(
         _ health: HKHealthStore, type: HKQuantityTypeIdentifier, unit: HKUnit, start: Date?, now: Date
     ) async -> [DayKey: (at: Date, value: Double)]? {
         let predicate = HKQuery.predicateForSamples(withStart: start, end: now, options: .strictStartDate)

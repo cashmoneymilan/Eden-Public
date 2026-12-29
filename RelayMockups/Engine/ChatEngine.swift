@@ -158,6 +158,7 @@ final class ChatEngine {
     init(store: AppStore, connection: ChatGPTConnection? = nil, fileURL: URL? = ChatEngine.defaultURL,
          pruneOnLoad: Bool = true) {
         self.store = store
+        if store.personal { startsLocally = true }
         self.connection = connection ?? ChatGPTConnection()
         self.fileURL = LaunchArgs.has("--engine-demo") ? nil : fileURL
         self.guardrails = GRSettings(defaults: fileURL == nil ? nil : .standard)
@@ -175,6 +176,17 @@ final class ChatEngine {
     var current: ChatThread? { threads.first { $0.id == currentID } }
     var transport: ChatTransport? {
         if let demoTransport { return demoTransport }
+        if store.personal {
+            let config = ProviderConfig.load()
+            if config.service != .standard {
+                if config.allowed { return PersonalProvider(config) }
+                return AppleTransport.isAvailable(.onDevice) ? appleOnDevice : nil
+            }
+            if [.auto, .chatgpt].contains(store.settings.coachEngine), connection.isConnected, connection.consented { return connection }
+            if store.settings.coachEngine == .applePrivateCloud && AppleTransport.isAvailable(.privateCloud) { return applePrivateCloud }
+            return AppleTransport.isAvailable(.onDevice) ? appleOnDevice : nil
+        }
+        if AppIdentity.isPublic && !store.usesLiveData { return nil }
         switch store.settings.coachEngine.resolved(chatGPTConnected: connection.isConnected,
                                                    onDeviceAvailable: AppleTransport.isAvailable(.onDevice),
                                                    privateCloudAvailable: AppleTransport.isAvailable(.privateCloud)) {
@@ -188,6 +200,11 @@ final class ChatEngine {
         guard let transport else { return .scripted }
         if demoTransport != nil { return .demo }
         return transport is AppleTransport ? .apple : .chatgpt
+    }
+    var photoProvider: ChatTransport? {
+        guard store.personal, ProviderConfig.load().images, let t = transport,
+              t === connection || t is PersonalProvider else { return nil }
+        return t
     }
     var isScripted: Bool { transport == nil }
 
@@ -324,6 +341,7 @@ final class ChatEngine {
 
     /// Ask about a photo (a plate or meal). Always goes to the model (never the on-phone matcher).
     @discardableResult func send(_ raw: String, photo: Data, thumb: Data?) -> Bool {
+        if store.personal && photoProvider == nil { return false }
         pendingPhoto = (photo, thumb)
         return send(raw)
     }
@@ -352,6 +370,15 @@ final class ChatEngine {
         let ctx = pendingContext
         if let ctx, temporarySince == nil { mutateThread { $0.context = ctx } }
         pendingContext = nil
+        if store.personal, !hidden, photo == nil, mode == .normal {
+            if temporarySince == nil { store.memory.observePreference(text, at: store.now) }
+            if let answer = store.diaryAnswer(text) {
+                append(ChatMessage(role: .user, text: text, mode: .local, date: store.now))
+                append(ChatMessage(role: .assistant, text: answer, mode: .local, date: store.now))
+                save()
+                return true
+            }
+        }
         if !hidden, mode == .normal, photo == nil, let items = GroceryParser.parse(text) {
             runLocalGroceries(text, items: items, context: ctx)
             return true
@@ -374,11 +401,13 @@ final class ChatEngine {
         busy = true
         task = Task { [weak self] in
             guard let self else { return }
-            if let transport = self.transport {
+            if let transport = (photo != nil && self.store.personal ? self.photoProvider : self.transport) {
                 await self.runLoop(question: text, context: ctx, prior: priorMessages, replyID: reply.id, transport: transport,
                                    photo: photo?.jpeg)
             } else {
-                await self.runScripted(question: text, replyID: reply.id)
+                if self.store.personal {
+                    self.finishReply(reply.id, error: "No AI is available. You can still log entries manually or connect a provider in Settings.")
+                } else { await self.runScripted(question: text, replyID: reply.id) }
             }
             guard self.currentID == sendingThread else { return }
             self.busy = false
@@ -408,13 +437,13 @@ final class ChatEngine {
         mutateReply(replyID) { $0.model = model; $0.transportLabel = transport.label }
         defer { skeletons[replyID] = nil }
         let runner = ToolRunner(store: store, backing: { [weak self] in self?.backing(for: $0) ?? PlanBacking.infer($0) })
-        var input = Self.historyInput(prior)
+        var input = Self.historyInput(store.personal && (transport as? AppleTransport)?.kind != .onDevice ? [] : prior)
         input.append(photo.map { ResponsesRequest.userMessage(Self.prefixed(question, context: context), jpeg: $0) }
                      ?? ResponsesRequest.userMessage(Self.prefixed(question, context: context)))
         let instructions = (transport as? AppleTransport)?.kind == .onDevice
             ? Self.compactInstructions(store: store, mode: mode)
             : Self.instructions(store: store, context: context, mode: mode)
-        var format: ToolFormat = .namespaced
+        var format: ToolFormat = transport is PersonalProvider ? .flat : .namespaced
         var evidence: [String] = []
         var finished = false
         var step = 0
@@ -504,6 +533,8 @@ final class ChatEngine {
             }
         } catch is CancellationError {
             mutateReply(replyID) { $0.status = .interrupted; $0.error = "Stopped." }
+        } catch where store.personal && photo == nil && step == 0 && !(transport is AppleTransport) && !Task.isCancelled && AppleTransport.isAvailable(.onDevice) && reply(replyID)?.text.isEmpty == true {
+            await runLoop(question: question, context: context, prior: [], replyID: replyID, transport: appleOnDevice)
         } catch let e as AppleCoachError {
             finishReply(replyID, error: e.localizedDescription)
         } catch let e as SIWCError {
@@ -638,7 +669,8 @@ final class ChatEngine {
         let out = ToolRunner(store: store).run(name: "propose_log", arguments: ToolRunner.json(["text": text, "meal": ""]))
         guard out.ok, var p = out.blocks.first?.proposal else { return nil }
         if store.settings.autoSave, case .log(let l) = p.payload, l.sets.isEmpty, l.supplements.isEmpty, l.weight == nil, l.feelings.isEmpty,
-           !l.foods.isEmpty, store.food.isTrusted(l.foods.trustKey) {
+           !l.foods.isEmpty, store.food.isTrusted(l.foods.trustKey),
+           !store.personal || (l.foods.allSatisfy { $0.source != .estimate && $0.source != .photo } && (t.hasPrefix("log ") || t.hasPrefix("i ate ") || t.hasPrefix("i had "))) {
             p.autoSave = store.settings.autoSave
         }
         return p
@@ -659,7 +691,7 @@ final class ChatEngine {
         append(reply)
         mutateThread { $0.updated = store.now }
         if card.autoSave, store.settings.autoSave {
-            let seconds = Double(store.settings.countdown)
+            let seconds = store.personal ? 0 : Double(store.settings.countdown)
             if seconds <= 0 { approve(card.id) } else {
                 autoSaveDeadline[card.id] = Date().addingTimeInterval(seconds)
                 Task { [weak self] in
@@ -1022,13 +1054,13 @@ final class ChatEngine {
     static func instructions(store: AppStore, context: AskContext?, mode: CoachMode = .normal) -> String {
         let who = personName(store)
         return """
-        You are Eden, the health and fitness coach inside the \(AppIdentity.name) app on \(who)'s iPhone. \(store.usesLiveData ? "You work over their real data." : "This runs over SAMPLE data (realistic but generated); treat it as their data, and don't mention it's sample unless they ask.")
+        You are Eden, the health and fitness coach inside the \(AppIdentity.name) app on \(who)'s iPhone. \(store.hasRealRecords ? "You work over their real data." : "This runs over SAMPLE data (realistic but generated); treat it as their data, and don't mention it's sample unless they ask.")
         Now: \(store.clock.dayTitle), \(store.clock.timeText).\(store.clock.isPretending ? " The app is pretending it's \(store.clock.pretend.title.lowercased())." : "")
 
         \(BlockCatalog.prompt)
         \(AppCapabilities.prompt)
 
-        \(store.chat.temporarySince == nil ? store.memory.prompt() : "This is a temporary chat: nothing is saved, and the person's saved notes are not shared with you.")
+        \(store.chat.temporarySince == nil ? (store.personal ? store.memory.relevant(to: store.chat.current?.messages.last(where: { $0.role == .user })?.text ?? "") : store.memory.prompt()) : "This is a temporary chat: nothing is saved, and the person's saved notes are not shared with you.")
 
         \(mode == .freshStart ? "Fresh start mode: lead \(who) through these steps one at a time, briefly: 1) clear the slate using get_open_items and propose_resolve_items (offer to clear the rest), 2) confirm goals (show_goals; propose_target_change only if they ask), 3) supplements they take now (propose_supplement_change), 4) peptide set up? (propose_peptide_plan), 5) a weigh-in (propose_log 'weigh in N'), 6) tell them reminders and check-ins can be changed in Settings. One question per turn. Never give dosing advice." : "")
 

@@ -196,6 +196,12 @@ extension AppStore {
         if m == .weight {
             return body.weighIn(on: key, through: isToday ? now : .distantFuture).map { ($0.weight, false) }
         }
+        if personal {
+            if m == .recovery, let score = whoopScores[key] { return (score, false) }
+            if m == .sleep, let hours = healthNights[key] { return (hours, false) }
+            if m == .hrv, let value = healthHRV[key] { return (value, false) }
+            if m == .steps, let steps = healthSteps.days[key] { return (Double(steps), isToday) }
+        }
         guard let d = body.day(key) else { return nil }
         switch m {
         case .burned: return d.burnedKcal.map { ($0, isToday) }

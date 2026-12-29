@@ -375,8 +375,8 @@
 				INFOPLIST_FILE = "$(LIFE_INFOPLIST_FILE)";
 				INFOPLIST_KEY_CFBundleDisplayName = "$(LIFE_DISPLAY_NAME)";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Life uses the camera to scan barcodes, read nutrition labels and receipts, and photograph meals you choose to log.";
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "Life reads your steps, weight, workouts, heart rate, active energy, walking and cycling distance and cardio fitness from Apple Health to show your day and fill gaps your wearable misses.";
-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Eden saves the weigh-ins and workouts you log to Apple Health so your other apps stay in step.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Eden reads sleep, heart rate variability, steps, weight, workouts, heart rate, active energy, walking and cycling distance and cardio fitness from Apple Health to show your day and fill gaps your wearable misses.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Eden saves the categories you select, including meals, water, weigh-ins and workouts, to Apple Health so your other apps stay in step.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Life listens while you hold the orb or talk with Coach, so you can say what you ate, a set, or a question.";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Life reads the photos you pick, like a nutrition label, a receipt or a screenshot of an order, to add them to your log or pantry.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Life turns what you say into text so you can log food, workouts and notes by voice.";
@@ -388,7 +388,7 @@
 				LIFE_APPICON = "AppIcon-Next";
 				LIFE_BUNDLE_ID = com.milan.eden.preview;
 				LIFE_DISPLAY_NAME = Eden;
-				LIFE_ENTITLEMENTS = "";
+				LIFE_ENTITLEMENTS = Config/EdenPersonal.entitlements;
 				LIFE_GENERATE_INFOPLIST = NO;
 				LIFE_INFOPLIST_FILE = "Config/NudgesInfo.plist";
 				LIFE_VARIANT = c;
@@ -417,8 +417,8 @@
 				INFOPLIST_FILE = "$(LIFE_INFOPLIST_FILE)";
 				INFOPLIST_KEY_CFBundleDisplayName = "$(LIFE_DISPLAY_NAME)";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Life uses the camera to scan barcodes, read nutrition labels and receipts, and photograph meals you choose to log.";
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "Life reads your steps, weight, workouts, heart rate, active energy, walking and cycling distance and cardio fitness from Apple Health to show your day and fill gaps your wearable misses.";
-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Eden saves the weigh-ins and workouts you log to Apple Health so your other apps stay in step.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Eden reads sleep, heart rate variability, steps, weight, workouts, heart rate, active energy, walking and cycling distance and cardio fitness from Apple Health to show your day and fill gaps your wearable misses.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Eden saves the categories you select, including meals, water, weigh-ins and workouts, to Apple Health so your other apps stay in step.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Life listens while you hold the orb or talk with Coach, so you can say what you ate, a set, or a question.";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Life reads the photos you pick, like a nutrition label, a receipt or a screenshot of an order, to add them to your log or pantry.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Life turns what you say into text so you can log food, workouts and notes by voice.";
@@ -430,7 +430,7 @@
 				LIFE_APPICON = "AppIcon-Next";
 				LIFE_BUNDLE_ID = com.milan.eden.preview;
 				LIFE_DISPLAY_NAME = Eden;
-				LIFE_ENTITLEMENTS = "";
+				LIFE_ENTITLEMENTS = Config/EdenPersonal.entitlements;
 				LIFE_GENERATE_INFOPLIST = NO;
 				LIFE_INFOPLIST_FILE = "Config/NudgesInfo.plist";
 				LIFE_VARIANT = c;

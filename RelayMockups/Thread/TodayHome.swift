@@ -48,7 +48,7 @@ struct TodayHome: View {
                     }.padding(.top, 12)
                 }
             }
-            if !freshStartDone && (store.usesLiveData || LTShell.sampleReview) { FreshStartBanner() }
+            if !freshStartDone && (store.hasRealRecords || LTShell.sampleReview) { FreshStartBanner() }
             if let w = store.training.active {
                 VStack(alignment: .leading, spacing: 12) {
                     LBProvenance(text: "\(w.name) · started \(Clock.time(w.start)) · say each set or tap it")

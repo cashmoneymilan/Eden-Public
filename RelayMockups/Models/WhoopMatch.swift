@@ -42,7 +42,7 @@ extension AppStore {
 
     nonisolated static func sameSession(_ a: WhoopWorkout, _ b: WhoopWorkout) -> Bool {
         let overlap = min(a.end, b.end).timeIntervalSince(max(a.start, b.start))
-        return overlap >= 600 || abs(a.start.timeIntervalSince(b.start)) <= 1200
+        return overlap > 0 && (overlap >= 600 || abs(a.start.timeIntervalSince(b.start)) <= 1200)
     }
 
     private func whoopMatches(on day: DayKey, including workout: Workout? = nil, activities: [WhoopWorkout]? = nil) -> [UUID: WhoopWorkout] {
@@ -56,7 +56,7 @@ extension AppStore {
             for activity in pool {
                 let overlap = max(0, min(lift.end ?? now, activity.end).timeIntervalSince(max(lift.start, activity.start)))
                 let gap = abs(lift.start.timeIntervalSince(activity.start))
-                if overlap >= 600 || gap <= 1200 { candidates.append((lift.id, activity, overlap, gap)) }
+                if (!personal || overlap > 0) && (overlap >= 600 || gap <= 1200) { candidates.append((lift.id, activity, overlap, gap)) }
             }
         }
         candidates.sort {
