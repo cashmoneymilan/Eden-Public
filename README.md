@@ -16,7 +16,7 @@ Choose **Start my diary**, pick a first goal or skip setup, then log a meal in F
 
 ## Test status
 
-Simulator checks do not establish device signing, real Health exports or access to model providers. No public TestFlight invitation is available yet. For sideloading, an unsigned IPA requires signing with a compatible provisioning profile, including HealthKit. An installer that removes the entitlement can break Health access. Prefer building with Xcode until device checks are complete. Keep credentials, personal logs and images out of bug reports.
+Seven diary tests passed on a development-signed iPhone build installed alongside the original Eden. The preview uses its own app ID and eden-preview:// links. Apple Health is shared across authorized apps. Leave exports disabled to keep sample testing out of Health. Live exports and AI connections remain unverified. No public TestFlight invitation is available yet. For sideloading, an unsigned IPA requires signing with a compatible provisioning profile, including HealthKit. An installer that removes the entitlement can break Health access. Prefer building with Xcode until device checks are complete. Keep credentials, personal logs and images out of bug reports.
 
 ## Build
 

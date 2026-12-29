@@ -21,7 +21,7 @@ nonisolated enum EdenShared {
     }
 
     static let widgetKinds = ["eden.recovery", "eden.today", "eden.quicklog", "eden.day", "eden.lock"]
-    static let urlScheme = "eden"
+    static let urlScheme = "eden-preview"
 
     static func read() -> EdenSnapshot? {
         guard let url = container?.appendingPathComponent("snapshot.json"),
